@@ -1,6 +1,6 @@
 # Polarizing Skill Renewal — replication code
 
-This repository reproduces the empirical tables and figures in manuscript version 28.
+This repository reproduces the empirical tables and figures from the manuscript.
 
 ## Run
 
