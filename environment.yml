@@ -1,0 +1,23 @@
+name: skill-renewal-replication
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy
+  - pandas
+  - matplotlib
+  - r-base=4.5.2
+  - r-data.table=1.18.4
+  - r-fixest=0.14.1
+  - r-matrix>=1.7
+  - r-igraph=2.3.3
+  - r-lsa
+  - r-progress
+  - r-ggplot2>=4.0
+  - r-readxl
+  - r-digest
+  # Optional source acquisition and archive parsing
+  - r-curl
+  - r-jsonlite
+  - r-rvest
+  - r-xml2
