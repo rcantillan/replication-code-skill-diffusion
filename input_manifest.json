@@ -32,12 +32,5 @@
   "data/reference/siops/onet_prestige_components.csv": "335048aefeb5fdfec5357d77e756eddde7062ce3058c2aeb780bda71628dc2f6",
   "data/reference/siops/ooh_historical_soc_crosswalk.csv": "4b73c90e2085bf65cebfd7f2c5d20b270b0f08cbfee840d9b1e865ef93db5d7f",
   "data/reference/siops/ooh_prestige.csv": "ae0088a33d91602f5f44e670ae73613fc254b6a7570ef44941775a48fcb72b86",
-  "data/reference/siops/source.json": "02466d6a0a8d90cdef03efcf9fc4a4125581a15ba38162d9a96a25afe77bd6c5",
-  "data/validation/coefficients.csv": "b09b76dfbf40dd766c0b21057cf2f18ae40153c81f4ff4e05f71c6cb15216c90",
-  "data/validation/covariance.csv": "f8f91df588e46f00a9546f3667ddda603fa6b0cb5589b3c4e969a83c5b5c9b3d",
-  "data/validation/paired_sii.csv": "e733b7c5759b50f5978d9797ac23d00cf0780b1834f24a082068ab88516474d8",
-  "data/validation/positive_score.csv": "8e340613ee0708a884118441224b0ce4335771d12269b968d01d91e6c55d6e4d",
-  "data/validation/risksets.csv": "21a3b512927b9ba3fe1b8da52fbc37b85b17abf8031d6347e6c06ee0a9fda669",
-  "data/validation/shapley.csv": "2ec1c298d0ebf9e61a13265e062d0de3e184f392d1a04b5f5626ce0a28efc73d",
-  "data/validation/sii_metrics.csv": "f4d557c328b1b2a966fc1be8df364faa75ea4690362e8a6352c8dbdca77cab3f"
+  "data/reference/siops/source.json": "02466d6a0a8d90cdef03efcf9fc4a4125581a15ba38162d9a96a25afe77bd6c5"
 }

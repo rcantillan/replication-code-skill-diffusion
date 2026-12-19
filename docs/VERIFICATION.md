@@ -6,16 +6,18 @@ The Conda environment passed the script and dependency checks.
 
 | Numbered stages | Test |
 |---|---|
-| 01–13 | Fresh run through the root launcher. All four risk-set counts matched the validation targets. An incomplete set of input files was rejected before staging. |
+| 01–13 | Fresh run through the root launcher. All four risk-set counts matched the manuscript. An incomplete set of input files was rejected before staging. |
 | 14, 16, 18–25 | The OOH fits were reestimated on the full sample. The primary O*NET estimates used for full-sample downstream tests came from the archived run. The fitted curves, endpoint allocations, compressed dyads and figures were regenerated. All 5,760 plotted grid coordinates and fitted values matched their reference. |
 | 15 and 17 | Fresh O*NET native and 0–100 fits on a reduced empirical risk set with 821,720 adoption and 718,592 abandonment rows. Stage 17 was also run with the full OOH risk sets. |
 | 26–32, 37, 40–42, 46–48 | Tested on the full measurement and endpoint samples, or with the full archived upstream model and sensitivity outputs for export. |
 | 33–36, 38–39, 43–45 | Exercised with a reduced O*NET sample and, where applicable, full OOH inputs. |
 
-Exact sample sizes and model terms are checked by the runner. Its numerical
-checks use absolute or relative tolerance of 0.00001 for coefficients and
-standard errors, and an absolute tolerance of 0.0001 percentage points for
-the SII, paired intervals, and Shapley results.
+In these tests, regenerated coefficients and standard errors matched the
+reported values within an absolute or relative tolerance of 0.00001, and the
+SII, paired intervals and Shapley results within 0.0001 percentage points.
+The repository no longer stores those reference values. The runner now checks
+only that outputs are complete: non-empty risk sets, converged models, finite
+estimates and intervals, valid figures and every SI table.
 
 All 48 numbered stages completed across the tests described above. A single uninterrupted
 execution that freshly reestimates every specification on the full O*NET

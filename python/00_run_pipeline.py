@@ -119,11 +119,12 @@ def main():
         receipt = STATE / "source.json"
         current = run_signature(paths)
         if receipt.exists() and json.loads(receipt.read_text()) != current:
-            raise SystemExit("Code or input data changed since the last run. Delete output/ to start again.")
+            raise SystemExit("Code or input data changed since the last run. Run ./run_replication.sh clean to start again.")
         receipt.write_text(json.dumps(current, indent=2) + "\n")
         for path in paths[:limit]:
             execute(path, env)
-    print(f"Completed stages 01–{limit}. See output/.")
+    part = {"data": "Analysis samples", "main": "Main analysis", "all": "Main analysis and SI Appendix"}
+    print(f"{part[args.through]} complete (stages 01–{limit}). Results are in output/.")
 
 
 if __name__ == "__main__":

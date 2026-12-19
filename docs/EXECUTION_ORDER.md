@@ -1,6 +1,6 @@
 # Execution order
 
-Use the root launcher to run these stages with their required arguments and working directories.
+`run_main.sh` runs stages 01–31 and `run_si.sh` runs stages 01–48, each with the required arguments and working directories.
 For upstream reconstruction, follow the separate numbered acquisition commands
 in the [OOH guide](OOH_ARCHIVE.md) and the [data guide](DATA_SOURCES.md#rebuild-from-public-source-files).
 
