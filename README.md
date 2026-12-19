@@ -2,9 +2,9 @@
 
 Replication code for *Status-sorted diffusion widens skill divides: As occupations change, socio-cognitive skills move up, sensory-physical ones move down*.
 
-The paper traces more than 18,000 skill gains and losses in U.S. occupations using two longitudinal sources: O\*NET (2010–2024) and the Occupational Outlook Handbook (OOH, 2012–2026). It asks whether occupations adopt and abandon socio-cognitive and sensory-physical skills differently depending on their status relative to the occupations that already hold them, and what that means for the skill divide between higher- and lower-status work. The code goes from the fixed input data to the tables, figures and numerical results in the main text and the SI Appendix:
+The paper traces about 18,300 skill gains and losses (each counted once per occupation–skill cell) in U.S. occupations using two longitudinal sources: O\*NET (2010–2024) and the Occupational Outlook Handbook (OOH, 2012–2026). It asks whether occupations adopt and abandon socio-cognitive and sensory-physical skills differently depending on their status relative to the occupations that already hold them, and what that means for the skill divide between higher- and lower-status work. The code goes from the fixed input data to the tables, figures and numerical results in the main text and the SI Appendix:
 
-- relational risk sets of source–target–skill comparisons (Table 1, Table S1)
+- relational risk sets of source–target–skill comparisons (Table 1, Table S1; see [Risk sets](#risk-sets))
 - directional gravity models with complementary log–log links, under source and target fixed effects (Figure 2, Tables S2–S4)
 - slope index of inequality (SII) decompositions, counterfactual scenarios and Shapley contributions (Figure 3, Tables S5–S7)
 - robustness checks and covariance diagnostics (Tables S8–S17)
@@ -12,7 +12,7 @@ The paper traces more than 18,000 skill gains and losses in U.S. occupations usi
 ## Requirements
 
 - Linux with [Miniforge](https://github.com/conda-forge/miniforge) (or any `conda`/`mamba`). The launcher builds the R 4.5 and Python 3.13 environment from [environment.yml](environment.yml).
-- Several hours of compute time, tens of gigabytes of free disk space, and preferably 32 GB of RAM or more with swap. The full O\*NET risk sets contain more than 30 million occupation–skill dyads.
+- Several hours of compute time, tens of gigabytes of free disk space, and preferably 32 GB of RAM or more with swap. The two O\*NET risk sets together hold about 31 million source–target–skill comparisons.
 
 ## Quick start
 
@@ -60,6 +60,19 @@ Where each display comes from:
 | Tables S16–S17, alternative variance estimators | 41–45, 48 |
 
 The [stage and output map](docs/EXECUTION_ORDER.md) lists every script, plus the seeds used for the bootstrap and the temporal domain maps.
+
+## Risk sets
+
+The unit of the risk sets is a directed source–target–skill comparison, not a source–target pair: the same pair appears once for each skill. An adoption or abandonment belongs to the target–skill cell, and it is repeated in every comparison with an eligible source. Counted once per target–skill transition, the risk sets that stages 03–12 build are:
+
+| Dataset | Flow | Comparisons | Source–target pairs | Target–skill transitions | Events | Rate | Skills |
+|---|---|---:|---:|---:|---:|---:|---:|
+| O\*NET | Adoption | 16,562,966 | 421,726 | 57,681 | 9,576 | 16.6% | 160 |
+| O\*NET | Abandonment | 14,485,275 | 421,728 | 49,199 | 9,738 | 19.8% | 160 |
+| OOH | Adoption | 424,167 | 104,975 | 34,578 | 559 | 1.6% | 113 |
+| OOH | Abandonment | 90,306 | 61,071 | 1,627 | 416 | 25.6% | 74 |
+
+Rate is events divided by target–skill transitions. These counts cover every target in the risk sets (668 O\*NET occupations and 343 OOH profiles). The skill-divide analysis uses the 601 occupations and 339 profiles with observed status and skills in both domains, and there the gains and losses add up to about 18,300. The models are estimated on the comparisons. Stages 13 and 31 check the comparison counts, with each event repeated per eligible source (for example, 2,770,124 events for O\*NET adoption), against [data/validation/risksets.csv](data/validation/risksets.csv).
 
 ## Data
 

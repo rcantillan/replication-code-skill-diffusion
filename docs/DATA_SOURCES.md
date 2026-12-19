@@ -14,7 +14,7 @@ The repository includes the 41 input files used in the paper, under `data/` and 
 
 ## Study decisions and verification files
 
-The deposit preserves the fixed O*NET domain key (`onet_domain_labels_frozen.csv`), the approved OOH splits and synonym map, and the OOH classification worksheet, ensemble votes, and final consensus labels. These files carry the decisions from the original coding and adjudication into the analysis. `figure1_examples.csv` records the fixed comparison selections used in Figure 1. Stage 01 also restores seven CSVs under `data/validation/` for comparison with regenerated results.
+The deposit preserves the fixed O*NET domain key (`onet_domain_labels_frozen.csv`), the approved OOH splits and synonym map, and the OOH classification worksheet, ensemble votes, and final consensus labels. These files carry the decisions from the original coding and adjudication into the analysis. `figure1_examples.csv` records the fixed comparison selections used in Figure 1. Seven CSVs under `data/validation/` hold the reference results the runner compares with regenerated ones.
 
 ## Rebuild from public source files
 
