@@ -2,9 +2,9 @@
 
 Replication code for *Status-sorted diffusion widens skill divides: As occupations change, socio-cognitive skills move up, sensory-physical ones move down*.
 
-The paper traces about 18,300 skill gains and losses (each counted once per occupation–skill cell) in U.S. occupations using two longitudinal sources: O\*NET (2010–2024) and the Occupational Outlook Handbook (OOH, 2012–2026). It asks whether occupations adopt and abandon socio-cognitive and sensory-physical skills differently depending on their status relative to the occupations that already hold them, and what that means for the skill divide between higher- and lower-status work. The code goes from the fixed input data to the tables, figures and numerical results in the main text and the SI Appendix:
+The paper asks whether U.S. occupations adopt and abandon socio-cognitive and sensory-physical skills differently depending on their status relative to the occupations that already hold them, and what that means for the skill divide between higher- and lower-status work. It uses two longitudinal sources: O\*NET (2010–2024) and the Occupational Outlook Handbook (OOH, 2012–2026). The code goes from the fixed input data to the tables, figures and numerical results in the main text and the SI Appendix:
 
-- relational risk sets of source–target–skill comparisons (Table 1, Table S1; see [Risk sets](#risk-sets))
+- relational risk sets of source–target–skill triads (Table 1, Table S1; see [Risk sets](#risk-sets))
 - directional gravity models with complementary log–log links, under source and target fixed effects (Figure 2, Tables S2–S4)
 - slope index of inequality (SII) decompositions, counterfactual scenarios and Shapley contributions (Figure 3, Tables S5–S7)
 - robustness checks and covariance diagnostics (Tables S8–S17)
@@ -12,7 +12,7 @@ The paper traces about 18,300 skill gains and losses (each counted once per occu
 ## Requirements
 
 - Linux with [Miniforge](https://github.com/conda-forge/miniforge) (or any `conda`/`mamba`). The launcher builds the R 4.5 and Python 3.13 environment from [environment.yml](environment.yml).
-- Several hours of compute time, tens of gigabytes of free disk space, and preferably 32 GB of RAM or more with swap. The two O\*NET risk sets together hold about 31 million source–target–skill comparisons.
+- Several hours of compute time, tens of gigabytes of free disk space, and preferably 32 GB of RAM or more with swap. The two O\*NET risk sets together hold about 31 million source–target–skill triads.
 
 ## Quick start
 
@@ -63,16 +63,16 @@ The [stage and output map](docs/EXECUTION_ORDER.md) lists every script, plus the
 
 ## Risk sets
 
-The unit of the risk sets is a directed source–target–skill comparison, not a source–target pair: the same pair appears once for each skill. An adoption or abandonment belongs to the target–skill cell, and it is repeated in every comparison with an eligible source. Counted once per target–skill transition, the risk sets that stages 03–12 build are:
+The models are fitted on source–target–skill triads. Each triad is a unique row: no source–target–skill combination appears twice. A triad compares a target occupation with a source that held the skill at its first observation, and its outcome is whether the target adopted (or abandoned) that skill. Sources and targets recur across triads: a source–target pair appears with each skill it is eligible for, and a target–skill cell appears with each eligible source. The events are the skills that targets adopted or abandoned, so one event is the outcome of every triad that shares its target and skill.
 
-| Dataset | Flow | Comparisons | Source–target pairs | Target–skill transitions | Events | Rate | Skills |
+| Dataset | Flow | Triads | Source–target pairs | Target–skill cells at risk | Skills adopted or abandoned | Rate | Skills |
 |---|---|---:|---:|---:|---:|---:|---:|
 | O\*NET | Adoption | 16,562,966 | 421,726 | 57,681 | 9,576 | 16.6% | 160 |
 | O\*NET | Abandonment | 14,485,275 | 421,728 | 49,199 | 9,738 | 19.8% | 160 |
 | OOH | Adoption | 424,167 | 104,975 | 34,578 | 559 | 1.6% | 113 |
 | OOH | Abandonment | 90,306 | 61,071 | 1,627 | 416 | 25.6% | 74 |
 
-Rate is events divided by target–skill transitions. These counts cover every target in the risk sets (668 O\*NET occupations and 343 OOH profiles). The skill-divide analysis uses the 601 occupations and 339 profiles with observed status and skills in both domains, and there the gains and losses add up to about 18,300. The models are estimated on the comparisons. Stages 13 and 31 check the comparison counts, with each event repeated per eligible source (for example, 2,770,124 events for O\*NET adoption), against [data/validation/risksets.csv](data/validation/risksets.csv).
+Triads are counted before model-specific exclusions (Table S2 gives the estimation samples). Rate is skills adopted or abandoned divided by target–skill cells at risk. The risk sets cover 668 O\*NET and 343 OOH targets. The skill-divide analysis (Figure 3) uses the 601 occupations and 339 profiles with observed initial status and skills in both domains, which record 18,296 adoptions and abandonments of classified skills (17,306 in O\*NET, 990 in OOH).
 
 ## Data
 
