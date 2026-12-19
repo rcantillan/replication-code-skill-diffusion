@@ -4,7 +4,7 @@ The [original downloader](../R/acquisition/02_download_ooh_full_corpus.R) discov
 
 ## Retrieve the captures used in the paper
 
-Run from the repository root with the replication environment active. Keep the companion ZIP beside the launcher or pass `--data-bundle /path/to/replication-data-v28.zip` to the first command.
+Run from the repository root with the replication environment active.
 
 ```sh
 python3 python/acquisition/01_fetch_ooh_snapshots.py
@@ -15,9 +15,9 @@ python3 python/acquisition/03_parse_ooh_qualities.py \
   --output-dir output/source_audit/ooh/qualities
 ```
 
-The first script uses the exact replay URLs and SHA-256 checksums from `data/reference/ooh_archived_pages.csv` inside the ZIP. It reuses local HTML when the checksum matches. `--cached-only` lists and checks only captures already in the work directory's `html/` folder. For a small trial, pass `--year 2015 --limit 10` and use a fresh `--work-dir`. Give that same work directory to the R script and point the Python parser to its `html/` folder.
+The first script uses the exact replay URLs and SHA-256 checksums from `data/reference/ooh_archived_pages.csv`. It reuses local HTML when the checksum matches. `--cached-only` lists and checks only captures already in the work directory's `html/` folder. For a small trial, pass `--year 2015 --limit 10` and use a fresh `--work-dir`. Give that same work directory to the R script and point the Python parser to its `html/` folder.
 
-The R script writes the structured tables to `output/source_audit/ooh/tables/`, including `04_tabs.csv` and `07_table_cells.csv` used for the pay and education inputs. The Python script writes page status, section hashes, and ordered label–description pairs under `output/source_audit/ooh/qualities/`. The main analysis maps these labels using the fixed coding and harmonization decisions from the deposit.
+The R script writes the structured tables to `output/source_audit/ooh/tables/`, including `04_tabs.csv` and `07_table_cells.csv` used for the pay and education inputs. The Python script writes page status, section hashes, and ordered label–description pairs under `output/source_audit/ooh/qualities/`. The main analysis maps these labels using the fixed coding and harmonization decisions in `data/reference/`.
 
 ## Repeat the historical search
 
@@ -32,7 +32,7 @@ python3 python/acquisition/03_parse_ooh_qualities.py \
   --output-dir output/source_audit/ooh_rediscovered/qualities
 ```
 
-For a live pilot, add `--max-profiles=5` and select a single target year. Archive availability can change. The recorded replay URLs identify the study's captures, and the frozen extractions in the companion ZIP allow the main analysis to run offline.
+For a live pilot, add `--max-profiles=5` and select a single target year. Archive availability can change. The recorded replay URLs identify the study's captures, and the frozen extractions in `data/reference/` allow the main analysis to run offline.
 
 ## Editorial observations
 

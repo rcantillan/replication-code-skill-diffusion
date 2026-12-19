@@ -1,0 +1,101 @@
+{
+  "frozen_date": "2026-10-14",
+  "inputs": [
+    {
+      "path": "data/reference/00_page_parse_status.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/00_page_parse_status.csv",
+      "sha256": "df991875f8d0ce31ccedd15b84de87ba86a86d5277bf6f5636962a07ec1ead41",
+      "unpacked_sha256": "c1ab26e8e2b7369010b9667f27feee4c4f9002f7f971d6f2af632b597a70404e",
+      "rows": 4931,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/01_quality_label_pairs.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/01_quality_label_pairs.csv",
+      "sha256": "4177115b9461cee12d25d8a9e4a7932b56f86ed9ca42dc2de2cea9253fad1701",
+      "unpacked_sha256": "f066abbdae65c64be149e615ad479f06257c82a4ce285777e3dc78260301c433",
+      "rows": 26110,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/02_profile_label_year_panel.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/02_profile_label_year_panel.csv",
+      "sha256": "a8594ebdd023b0179099b024a226ef5941b01515102d3cbdcc2309a599e4c0c6",
+      "unpacked_sha256": "c665c50388f6960c6a311340c4010836bbbe4617001e191d454ab9afea983a6a",
+      "rows": 26103,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/07_synonym_map_approved.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/07_synonym_map_approved.csv",
+      "sha256": "589c449ced20480dd151f192f28052ccc0fd0e04cadf2803620a90ded7afa0a1",
+      "unpacked_sha256": "cdb6329b627ee765300c156ce252597792c9fc838e59ea9314ca9f6a1c9ba1d5",
+      "rows": 8,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/09_label_invariance.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/09_label_invariance.csv",
+      "sha256": "8627d7a2e5d2855e2474b521cecb1e9c4c7ca93e2895d311d0e69d55051074fc",
+      "unpacked_sha256": "77e752e5918c9447a9ec4ed4c0c3ad1a2a290d477b4bc391ca238d917000359e",
+      "rows": 53,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/15_label_classification_worksheet.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/15_label_classification_worksheet.csv",
+      "sha256": "982bf5cf44a1fcccb63e455de949ce09e5c7c4b605a8c6cdf8f8f70385ca697e",
+      "unpacked_sha256": "da0ad519dd5e1c2839045b9969e931434744c17856e14a2b23362f70886fca6f",
+      "rows": 117,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/31c_llm_ensemble_votes_raw.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/31c_llm_ensemble_votes_raw.csv",
+      "sha256": "008a85cb0f388ed82f690d877568b834422657b77e03b810cf521f6b71a1152e",
+      "unpacked_sha256": "c1b692f41ab062773b024442c1dbff8d0bbddd0daf7797e09ada7e44b1a37883",
+      "rows": 3510,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/31d_llm_ensemble_model_modes.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/31d_llm_ensemble_model_modes.csv",
+      "sha256": "9740aa184b20da5abe54fb38b77d9704a2da6cb59c4f53ca287c62f316ce04ba",
+      "unpacked_sha256": "4f3eb6c1b43b7dae0cb9828c02fa80f4bf636aaf414b8c9a1aecc8cf3fd82268",
+      "rows": 351,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/32_domain_consensus.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/32_domain_consensus.csv",
+      "sha256": "ce3dbbf4cdadbb282a558c9ba7c079680ff64118af9471bffd0f885b047ffeba",
+      "unpacked_sha256": "1af484e7abfd24da543da3994f0f4e3599611f8e79e2412690bc8604b6e85446",
+      "rows": 117,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/32c_llm_ensemble_consensus.csv.gz",
+      "destination": "analysis/ooh/editorial_skills/output/32c_llm_ensemble_consensus.csv",
+      "sha256": "adf0f9c89e62a2b704b468d7eb01f96311231073f6958073b367a9666c7199af",
+      "unpacked_sha256": "cb083f958da4528074a4c6473947576db80b51e292d29c8eb2b69eef91e1806d",
+      "rows": 117,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/ooh_table_cells.csv.gz",
+      "destination": "analysis/ooh/output/tables/ooh_full_corpus/07_table_cells.csv",
+      "sha256": "814c80a036bb2431a11ec3f161426ec94bee8db5bad9662bd4d5308e4907e4e2",
+      "unpacked_sha256": "467b5e2215360e184a85c3c2a567be539cf70095dbb1cca93b23a54e04f60b46",
+      "rows": 421943,
+      "role": "frozen public measurement/classification input; not fitted results"
+    },
+    {
+      "path": "data/reference/ooh_tabs.csv.gz",
+      "destination": "analysis/ooh/output/tables/ooh_full_corpus/04_tabs.csv",
+      "sha256": "c6279b66271e2d0259e3e5b69545eabe31f62133f8f60f9815108b9dcedf8b12",
+      "unpacked_sha256": "6a667538fb8068a5055d91d023faa19bad5988089c6be31bab29ee1f839d18be",
+      "rows": 43006,
+      "role": "frozen public measurement/classification input; not fitted results"
+    }
+  ]
+}

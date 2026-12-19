@@ -1,0 +1,24 @@
+{
+  "measure": "Treiman SIOPS, adaptation for ISCO-08",
+  "measure_id": "SIOPS08_Treiman",
+  "original_scale": "Treiman (1977), Occupational Prestige in Comparative Perspective",
+  "recode": {
+    "original": "http://www.harryganzeboom.nl/isco08/isqotrei08.sps",
+    "retrieved_implementation": "https://raw.githubusercontent.com/benjann/iscogen/master/iscogen.ado",
+    "block": "CODELIST-isco08-siops",
+    "documentation": "iscogen.sthlp attributes this conversion to Ganzeboom's isqotrei08.sps",
+    "sha256": "b14bbcbbcd2fbf33d0c8efd90fab86380a44308f6504a28b45c93bf8fec4dd05",
+    "license": "MIT; retained in iscogen_LICENSE"
+  },
+  "soc_isco_crosswalk": {
+    "producer": "BLS on behalf of SOCPC",
+    "version": "August 2012, updated June 2015 (workbook header)",
+    "official_url": "https://www.bls.gov/soc/isco_soc_crosswalk.xls",
+    "download_url": "https://raw.githubusercontent.com/Cici6101/low-carbon-transition-and-labor-market/main/isco_soc_crosswalk.xls",
+    "sha256": "13db08f1db594e7c97fdcc769ff7ff2c8691cd3c5121233b183874609a265735",
+    "note": "Direct BLS download returned HTTP 403. Use first-sheet original BLS fields only; ignore the mirror's analyst-added ISCO-main column on the reverse sheet."
+  },
+  "retrieved": "2026-11-10",
+  "aggregation": "Equal mean of distinct linked ISCO codes per SOC; then equal mean of distinct SOC scores per OOH profile. No employment weights are assumed.",
+  "time": "Fixed prestige scale across observation years, not annual or baseline-year prestige observations."
+}

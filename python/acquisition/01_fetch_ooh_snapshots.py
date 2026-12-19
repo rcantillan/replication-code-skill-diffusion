@@ -12,7 +12,6 @@ from lib.source_downloads import acquire, source_list
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-bundle", type=Path, default=Path("replication-data-v28.zip"))
     parser.add_argument("--work-dir", type=Path, default=Path("output/source_audit/ooh"))
     parser.add_argument("--year", type=int, help="Select one target wave")
     parser.add_argument("--limit", type=int, help="Cap the selected snapshots for a pilot")
@@ -22,7 +21,7 @@ def main():
         parser.error("--limit must be positive")
 
     html = args.work_dir / "html"
-    rows = source_list("ooh_archived_pages.csv", args.data_bundle)
+    rows = source_list("ooh_archived_pages.csv")
     selected = [r for r in rows if args.year is None or int(r["year"]) == args.year]
     if args.cached_only:
         selected = [r for r in selected if (html / r["filename"]).is_file()]

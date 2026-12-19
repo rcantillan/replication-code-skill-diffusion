@@ -6,7 +6,7 @@ The Conda environment passed the script and dependency checks.
 
 | Numbered stages | Test |
 |---|---|
-| 01–13 | Fresh run from the data ZIP through the root launcher. All four risk-set counts matched the validation targets. An incomplete ZIP was rejected before staging. |
+| 01–13 | Fresh run through the root launcher. All four risk-set counts matched the validation targets. An incomplete set of input files was rejected before staging. |
 | 14, 16, 18–25 | The OOH fits were reestimated on the full sample. The primary O*NET estimates used for full-sample downstream tests came from the archived run. The fitted curves, endpoint allocations, compressed dyads and figures were regenerated. All 5,760 plotted grid coordinates and fitted values matched their reference. |
 | 15 and 17 | Fresh O*NET native and 0–100 fits on a reduced empirical risk set with 821,720 adoption and 718,592 abandonment rows. Stage 17 was also run with the full OOH risk sets. |
 | 26–32, 37, 40–42, 46–48 | Tested on the full measurement and endpoint samples, or with the full archived upstream model and sensitivity outputs for export. |

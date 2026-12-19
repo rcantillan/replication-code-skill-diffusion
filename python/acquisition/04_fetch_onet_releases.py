@@ -36,13 +36,12 @@ def extract(archive_path, release_dir, version):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-bundle", type=Path, default=Path("replication-data-v28.zip"))
     parser.add_argument("--work-dir", type=Path, default=Path("output/source_audit/onet"))
     parser.add_argument("--archive-dir", type=Path, help="Use ZIPs already saved in this directory")
     parser.add_argument("--cached-only", action="store_true", help="Require verified local ZIPs")
     args = parser.parse_args()
     archives = args.archive_dir or args.work_dir / "archives"
-    rows = source_list("onet_releases.csv", args.data_bundle)
+    rows = source_list("onet_releases.csv")
     for row in rows:
         path = archives / Path(row["zip_file"]).name
         acquire(row["source_url"], path, row["sha256"], allow_download=not args.cached_only)

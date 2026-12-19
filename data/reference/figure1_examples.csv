@@ -1,0 +1,33 @@
+system,flow,domain,source,target,requirement,source_label,target_label
+ONET,adoption,Cognitive,433071,171022,Writing,Tellers,Surveyors
+ONET,adoption,Cognitive,333011,192031,Speaking,Bailiffs,Chemists
+ONET,adoption,Cognitive,212011,192012,Negotiation,Clergy,Physicists
+ONET,adoption,Cognitive,433071,254011,Instructing,Tellers,Archivists
+ONET,adoption,Physical,254012,353011,Far Vision,Curators,Bartenders
+ONET,adoption,Physical,212011,333011,Night Vision,Clergy,Bailiffs
+ONET,adoption,Physical,192031,472121,Repairing,Chemists,Glaziers
+ONET,adoption,Physical,192031,472181,Equipment Selection,Chemists,Roofers
+ONET,abandonment,Cognitive,419041,419012,Writing,Telemarketers,Models
+ONET,abandonment,Cognitive,513011,254011,Science,Bakers,Archivists
+ONET,abandonment,Cognitive,419012,433071,Speaking,Models,Tellers
+ONET,abandonment,Cognitive,419012,273041,Monitoring,Models,Editors
+ONET,abandonment,Physical,333011,359021,Far Vision,Bailiffs,Dishwashers
+ONET,abandonment,Physical,171022,212011,Night Vision,Surveyors,Clergy
+ONET,abandonment,Physical,192031,119081,Repairing,Chemists,Lodging Managers
+ONET,abandonment,Physical,192031,119081,Equipment Selection,Chemists,Lodging Managers
+OOH,adoption,Cognitive,production_woodworkers,architecture_and_engineering_drafters,math skills,Woodworkers,Drafters
+OOH,adoption,Cognitive,office_and_administrative_support_tellers,life_physical_and_social_science_historians,detail oriented,Tellers,Historians
+OOH,adoption,Cognitive,entertainment_and_sports_actors,architecture_and_engineering_chemical_engineers,creativity,Actors,Chemical engineers
+OOH,adoption,Cognitive,media_and_communication_announcers,life_physical_and_social_science_economists,computer skills,Announcers,Economists
+OOH,adoption,Physical,healthcare_dental_hygienists,construction_and_extraction_roofers,dexterity,Dental hygienists,Roofers
+OOH,adoption,Physical,architecture_and_engineering_surveyors,construction_and_extraction_glaziers,physical stamina,Surveyors,Glaziers
+OOH,adoption,Physical,protective_service_firefighters,production_bakers,physical strength,Firefighters,Bakers
+OOH,adoption,Physical,architecture_and_engineering_mechanical_engineers,construction_and_extraction_boilermakers,mechanical skills,Mechanical engineers,Boilermakers
+OOH,abandonment,Cognitive,transportation_and_material_moving_bus_drivers,sales_cashiers,patience,Bus drivers,Cashiers
+OOH,abandonment,Cognitive,legal_lawyers,math_actuaries,writing skills,Lawyers,Actuaries
+OOH,abandonment,Cognitive,legal_lawyers,math_actuaries,speaking skills,Lawyers,Actuaries
+OOH,abandonment,Cognitive,healthcare_dentists,life_physical_and_social_science_economists,detail oriented,Dentists,Economists
+OOH,abandonment,Physical,architecture_and_engineering_surveyors,construction_and_extraction_carpenters,physical stamina,Surveyors,Carpenters
+OOH,abandonment,Physical,healthcare_chiropractors,production_quality_control_inspectors,dexterity,Chiropractors,Quality control inspectors
+OOH,abandonment,Physical,life_physical_and_social_science_medical_scientists,life_physical_and_social_science_chemical_technicians,observation skills,Medical scientists,Chemical technicians
+OOH,abandonment,Physical,transportation_and_material_moving_water_transportation_occupations,construction_and_extraction_glaziers,hand eye coordination,Water transportation occupations,Glaziers

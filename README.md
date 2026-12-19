@@ -1,36 +1,83 @@
 # Polarizing Skill Renewal — replication code
 
-This repository reproduces the empirical tables and figures from the manuscript.
+Code to reproduce the empirical tables and figures in the manuscript, from the fixed input data to the publication outputs. The analysis uses two measurement systems: O\*NET occupational ratings (2010–2024) and the skill requirements listed in the Occupational Outlook Handbook (OOH, 2012–2026).
 
-## Run
+## Requirements
 
-1. Install [Miniforge](https://github.com/conda-forge/miniforge) on Linux.
-2. Place the companion `replication-data-v28.zip` beside the launcher. Keep the ZIP intact.
-3. From the repository root, run:
+- Linux with [Miniforge](https://github.com/conda-forge/miniforge) (or any `conda`/`mamba`). The launcher builds the R 4.5 and Python 3.13 environment from [environment.yml](environment.yml).
+- Several hours of compute time, tens of gigabytes of free disk space, and preferably 32 GB of RAM or more with swap. The full O\*NET risk sets contain more than 30 million occupation–skill dyads.
+
+## Quick start
 
 ```sh
+git clone https://github.com/rcantillan/replication-code-skill-diffusion.git
+cd replication-code-skill-diffusion
 ./run_replication.sh --setup
 ```
 
-The launcher installs the software environment, verifies and unpacks the data, and runs the analysis. Completed stages are reused on subsequent runs. Use a clean copy to rerun after changing inputs, code, or software. The full O*NET risk sets contain over 30 million dyads. Allow several hours, tens of gigabytes of disk space, and preferably at least 32 GB of RAM with swap.
+This creates the Conda environment in `.environment/`, checks the input files against [input_manifest.json](input_manifest.json), and runs all 48 stages in order.
 
-| Option | Purpose |
+### Options
+
+| Option | Effect |
 |---|---|
-| `--input-bundle /path/to/replication-data-v28.zip` | Read the archive from a different location |
-| `--through data` | Build and verify the analysis samples |
-| `--through main` | Run through the main paper results |
-| `--check` | Check dependencies and script syntax |
+| `--setup` | Create the environment if needed and run inside it. Must come first. |
+| `--through data` | Stop after building and checking the analysis samples (stages 01–13). |
+| `--through main` | Stop after the main paper results (stages 01–31). |
+| `--check` | Check the software and the syntax of all scripts without running the analysis. |
 
-When combining options, place `--setup` first. With the environment already active, run `./run_replication.sh`.
+If the environment is already active (`conda activate "$PWD/.environment"`), you can omit `--setup`.
+
+### Resuming and rerunning
+
+Each completed stage leaves a marker in `output/.replication/`, so an interrupted run resumes from the first unfinished stage. The runner also records hashes of the code and the input data. If either changes, it stops instead of mixing old and new results. To run again from scratch, delete `output/` or use a fresh clone.
+
+## Outputs
+
+| Location | Contents |
+|---|---|
+| `output/tables/` | Publication tables (CSV) |
+| `output/figures/` | Figures (PDF and PNG) |
+| `output/.replication/` | One log per stage |
+
+The [stage and output map](docs/EXECUTION_ORDER.md) lists which stage produces each table and figure.
 
 ## Data
 
-The companion ZIP contains the fixed O*NET and Occupational Outlook Handbook (OOH) measurements, coding and harmonization decisions, and wage, CPI, crosswalk, and prestige inputs. The launcher uses the deposited versions for exact replication. The [data guide](docs/DATA_SOURCES.md) lists each input, the original source, and the applicable download or reconstruction steps.
+The fixed versions of all inputs used in the paper are included in the repository: 41 files (about 50 MB) under `data/` and `analysis/`, each checked against [input_manifest.json](input_manifest.json) at the start of a run. They comprise:
 
-The [original OOH scraper in R](R/acquisition/02_download_ooh_full_corpus.R) and the [Important Qualities extractor in Python](python/acquisition/03_parse_ooh_qualities.py) are included. The [OOH acquisition guide](docs/OOH_ARCHIVE.md) shows how to retrieve the recorded Wayback captures or repeat the historical search. Optional acquisition scripts write to `output/source_audit/`.
+- O\*NET Importance ratings from 51 releases and the education tables
+- OOH archived pages, extracted skill qualities, and pay and education fields
+- Coding and harmonization decisions (domain labels, synonym map, classification and consensus labels)
+- BLS wages, CPI-U, occupational crosswalks, and SIOPS prestige scores
 
-## Code and results
+The [data guide](docs/DATA_SOURCES.md) describes each file, its original public source, and how to rebuild the O\*NET and wage inputs from those sources.
 
-The prefixes on the 48 scripts in `R/` and `python/` give their shared execution order. The `lib/` folders contain shared functions, and the `acquisition/` folders contain the optional source routines.
+### Source acquisition (optional)
 
-The run writes publication tables as CSV under `output/tables/`, figures as PDF and PNG under `output/figures/`, and stage logs under `output/.replication/`. See the [stage and output map](docs/EXECUTION_ORDER.md) and the [verification record](docs/VERIFICATION.md).
+The original collection scripts are included but are not needed for replication:
+
+- [R/acquisition/02_download_ooh_full_corpus.R](R/acquisition/02_download_ooh_full_corpus.R) retrieves the OOH pages from the Wayback Machine.
+- [python/acquisition/03_parse_ooh_qualities.py](python/acquisition/03_parse_ooh_qualities.py) extracts the "Important Qualities" sections.
+- [python/acquisition/04_fetch_onet_releases.py](python/acquisition/04_fetch_onet_releases.py) and [R/acquisition/05_build_onet_measurement_panel.R](R/acquisition/05_build_onet_measurement_panel.R) download the O\*NET releases and rebuild the ratings panel.
+
+They write to `output/source_audit/`. See the [OOH acquisition guide](docs/OOH_ARCHIVE.md) for details.
+
+## Repository layout
+
+```
+run_replication.sh      launcher
+environment.yml         software environment
+input_manifest.json     SHA-256 hashes of the 41 input files
+data/reference/         fixed inputs (O*NET panel, OOH extractions, coding decisions, prestige)
+data/validation/        reference results used by the runner's numerical checks
+analysis/               additional inputs (crosswalks, wages, CPI, OOH splits); outputs are written here too
+R/, python/             48 numbered stages (the two-digit prefix is the run order)
+R/lib/, python/lib/     shared functions
+*/acquisition/          optional source collection scripts
+docs/                   data guide, stage map, OOH guide, verification record
+```
+
+## Verification
+
+The [verification record](docs/VERIFICATION.md) documents the tested software versions, the samples each stage was tested on, and the numerical tolerances checked by the runner.

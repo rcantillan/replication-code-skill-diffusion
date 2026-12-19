@@ -1,6 +1,6 @@
 # Data sources
 
-Stage 01 verifies the 41 files in the companion `replication-data-v28.zip` against [input_manifest.json](../input_manifest.json) and restores them to the paths below. The public sources in this guide provide the underlying records and documentation. The companion ZIP supplies the study's fixed versions.
+The repository includes the 41 input files used in the paper, under `data/` and `analysis/`. Stage 01 checks each one against the SHA-256 hashes in [input_manifest.json](../input_manifest.json) before the analysis starts. These are the study's fixed versions. The public sources below provide the underlying records and documentation.
 
 ## Source records
 
@@ -20,14 +20,14 @@ The deposit preserves the fixed O*NET domain key (`onet_domain_labels_frozen.csv
 
 Run these commands from the repository root with the software environment active. If you installed it with the launcher, activate it with `conda activate "$PWD/.environment"`.
 
-**O*NET.** Download and verify the archived source releases, then rebuild the dated ratings panel and vocabulary. With the ZIP beside the launcher, run:
+**O*NET.** Download and verify the archived source releases, then rebuild the dated ratings panel and vocabulary. Run:
 
 ```sh
 python3 python/acquisition/04_fetch_onet_releases.py
 Rscript --vanilla R/acquisition/05_build_onet_measurement_panel.R
 ```
 
-Use `--data-bundle` on the Python script for a ZIP elsewhere. For a local copy of the original releases, pass `--archive-dir /path/to/releases --cached-only`. Extracted ratings and education tables go to `output/source_audit/onet/releases/`. The panel and vocabulary go to `output/source_audit/onet/measurements/`.
+For a local copy of the original releases, pass `--archive-dir /path/to/releases --cached-only`. Extracted ratings and education tables go to `output/source_audit/onet/releases/`. The panel and vocabulary go to `output/source_audit/onet/measurements/`.
 
 **OEWS.** Download the national workbook for each May release from the BLS tables page. Put the 2010–2024 workbooks in `analysis/onet/data/raw/bls/` with names of the form `national_MYYYY_dl.xlsx`. Once stage 01 has staged the crosswalk and CPI series, [stage 10](../R/10_onet_wages.R) can normalize the downloaded workbooks. The default run uses the deposited normalized series when the complete workbook set is unavailable. The 2003–2009 records are retained in the deposit for source coverage.
 

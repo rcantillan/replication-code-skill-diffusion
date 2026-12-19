@@ -1,0 +1,162 @@
+skill_id,skill,source_file
+2.A.1.a,Reading Comprehension,Skills.txt
+2.A.1.b,Active Listening,Skills.txt
+2.A.1.c,Writing,Skills.txt
+2.A.1.d,Speaking,Skills.txt
+2.A.1.e,Mathematics,Skills.txt
+2.A.1.f,Science,Skills.txt
+2.A.2.a,Critical Thinking,Skills.txt
+2.A.2.b,Active Learning,Skills.txt
+2.A.2.c,Learning Strategies,Skills.txt
+2.A.2.d,Monitoring,Skills.txt
+2.B.1.a,Social Perceptiveness,Skills.txt
+2.B.1.b,Coordination,Skills.txt
+2.B.1.c,Persuasion,Skills.txt
+2.B.1.d,Negotiation,Skills.txt
+2.B.1.e,Instructing,Skills.txt
+2.B.1.f,Service Orientation,Skills.txt
+2.B.2.i,Complex Problem Solving,Skills.txt
+2.B.3.a,Operations Analysis,Skills.txt
+2.B.3.b,Technology Design,Skills.txt
+2.B.3.c,Equipment Selection,Skills.txt
+2.B.3.d,Installation,Skills.txt
+2.B.3.e,Programming,Skills.txt
+2.B.3.g,Operation Monitoring,Skills.txt
+2.B.3.h,Operation and Control,Skills.txt
+2.B.3.j,Equipment Maintenance,Skills.txt
+2.B.3.k,Troubleshooting,Skills.txt
+2.B.3.l,Repairing,Skills.txt
+2.B.3.m,Quality Control Analysis,Skills.txt
+2.B.4.e,Judgment and Decision Making,Skills.txt
+2.B.4.g,Systems Analysis,Skills.txt
+2.B.4.h,Systems Evaluation,Skills.txt
+2.B.5.a,Time Management,Skills.txt
+2.B.5.b,Management of Financial Resources,Skills.txt
+2.B.5.c,Management of Material Resources,Skills.txt
+2.B.5.d,Management of Personnel Resources,Skills.txt
+1.A.1.a.1,Oral Comprehension,Abilities.txt
+1.A.1.a.2,Written Comprehension,Abilities.txt
+1.A.1.a.3,Oral Expression,Abilities.txt
+1.A.1.a.4,Written Expression,Abilities.txt
+1.A.1.b.1,Fluency of Ideas,Abilities.txt
+1.A.1.b.2,Originality,Abilities.txt
+1.A.1.b.3,Problem Sensitivity,Abilities.txt
+1.A.1.b.4,Deductive Reasoning,Abilities.txt
+1.A.1.b.5,Inductive Reasoning,Abilities.txt
+1.A.1.b.6,Information Ordering,Abilities.txt
+1.A.1.b.7,Category Flexibility,Abilities.txt
+1.A.1.c.1,Mathematical Reasoning,Abilities.txt
+1.A.1.c.2,Number Facility,Abilities.txt
+1.A.1.d.1,Memorization,Abilities.txt
+1.A.1.e.1,Speed of Closure,Abilities.txt
+1.A.1.e.2,Flexibility of Closure,Abilities.txt
+1.A.1.e.3,Perceptual Speed,Abilities.txt
+1.A.1.f.1,Spatial Orientation,Abilities.txt
+1.A.1.f.2,Visualization,Abilities.txt
+1.A.1.g.1,Selective Attention,Abilities.txt
+1.A.1.g.2,Time Sharing,Abilities.txt
+1.A.2.a.1,Arm-Hand Steadiness,Abilities.txt
+1.A.2.a.2,Manual Dexterity,Abilities.txt
+1.A.2.a.3,Finger Dexterity,Abilities.txt
+1.A.2.b.1,Control Precision,Abilities.txt
+1.A.2.b.2,Multilimb Coordination,Abilities.txt
+1.A.2.b.3,Response Orientation,Abilities.txt
+1.A.2.b.4,Rate Control,Abilities.txt
+1.A.2.c.1,Reaction Time,Abilities.txt
+1.A.2.c.2,Wrist-Finger Speed,Abilities.txt
+1.A.2.c.3,Speed of Limb Movement,Abilities.txt
+1.A.3.a.1,Static Strength,Abilities.txt
+1.A.3.a.2,Explosive Strength,Abilities.txt
+1.A.3.a.3,Dynamic Strength,Abilities.txt
+1.A.3.a.4,Trunk Strength,Abilities.txt
+1.A.3.b.1,Stamina,Abilities.txt
+1.A.3.c.1,Extent Flexibility,Abilities.txt
+1.A.3.c.2,Dynamic Flexibility,Abilities.txt
+1.A.3.c.3,Gross Body Coordination,Abilities.txt
+1.A.3.c.4,Gross Body Equilibrium,Abilities.txt
+1.A.4.a.1,Near Vision,Abilities.txt
+1.A.4.a.2,Far Vision,Abilities.txt
+1.A.4.a.3,Visual Color Discrimination,Abilities.txt
+1.A.4.a.4,Night Vision,Abilities.txt
+1.A.4.a.5,Peripheral Vision,Abilities.txt
+1.A.4.a.6,Depth Perception,Abilities.txt
+1.A.4.a.7,Glare Sensitivity,Abilities.txt
+1.A.4.b.1,Hearing Sensitivity,Abilities.txt
+1.A.4.b.2,Auditory Attention,Abilities.txt
+1.A.4.b.3,Sound Localization,Abilities.txt
+1.A.4.b.4,Speech Recognition,Abilities.txt
+1.A.4.b.5,Speech Clarity,Abilities.txt
+2.C.1.a,Administration and Management,Knowledge.txt
+2.C.1.b,Clerical,Knowledge.txt
+2.C.1.c,Economics and Accounting,Knowledge.txt
+2.C.1.d,Sales and Marketing,Knowledge.txt
+2.C.1.e,Customer and Personal Service,Knowledge.txt
+2.C.1.f,Personnel and Human Resources,Knowledge.txt
+2.C.2.a,Production and Processing,Knowledge.txt
+2.C.2.b,Food Production,Knowledge.txt
+2.C.3.a,Computers and Electronics,Knowledge.txt
+2.C.3.b,Engineering and Technology,Knowledge.txt
+2.C.3.c,Design,Knowledge.txt
+2.C.3.d,Building and Construction,Knowledge.txt
+2.C.3.e,Mechanical,Knowledge.txt
+2.C.4.a,Mathematics,Knowledge.txt
+2.C.4.b,Physics,Knowledge.txt
+2.C.4.c,Chemistry,Knowledge.txt
+2.C.4.d,Biology,Knowledge.txt
+2.C.4.e,Psychology,Knowledge.txt
+2.C.4.f,Sociology and Anthropology,Knowledge.txt
+2.C.4.g,Geography,Knowledge.txt
+2.C.5.a,Medicine and Dentistry,Knowledge.txt
+2.C.5.b,Therapy and Counseling,Knowledge.txt
+2.C.6,Education and Training,Knowledge.txt
+2.C.7.a,English Language,Knowledge.txt
+2.C.7.b,Foreign Language,Knowledge.txt
+2.C.7.c,Fine Arts,Knowledge.txt
+2.C.7.d,History and Archeology,Knowledge.txt
+2.C.7.e,Philosophy and Theology,Knowledge.txt
+2.C.8.a,Public Safety and Security,Knowledge.txt
+2.C.8.b,Law and Government,Knowledge.txt
+2.C.9.a,Telecommunications,Knowledge.txt
+2.C.9.b,Communications and Media,Knowledge.txt
+2.C.10,Transportation,Knowledge.txt
+4.A.1.a.1,Getting Information,Work Activities.txt
+4.A.1.a.2,"Monitor Processes, Materials, or Surroundings",Work Activities.txt
+4.A.1.b.1,"Identifying Objects, Actions, and Events",Work Activities.txt
+4.A.1.b.2,"Inspecting Equipment, Structures, or Material",Work Activities.txt
+4.A.1.b.3,"Estimating the Quantifiable Characteristics of Products, Events, or Information",Work Activities.txt
+4.A.2.a.1,"Judging the Qualities of Things, Services, or People",Work Activities.txt
+4.A.2.a.2,Processing Information,Work Activities.txt
+4.A.2.a.3,Evaluating Information to Determine Compliance with Standards,Work Activities.txt
+4.A.2.a.4,Analyzing Data or Information,Work Activities.txt
+4.A.2.b.1,Making Decisions and Solving Problems,Work Activities.txt
+4.A.2.b.2,Thinking Creatively,Work Activities.txt
+4.A.2.b.3,Updating and Using Relevant Knowledge,Work Activities.txt
+4.A.2.b.4,Developing Objectives and Strategies,Work Activities.txt
+4.A.2.b.5,Scheduling Work and Activities,Work Activities.txt
+4.A.2.b.6,"Organizing, Planning, and Prioritizing Work",Work Activities.txt
+4.A.3.a.1,Performing General Physical Activities,Work Activities.txt
+4.A.3.a.2,Handling and Moving Objects,Work Activities.txt
+4.A.3.a.3,Controlling Machines and Processes,Work Activities.txt
+4.A.3.a.4,"Operating Vehicles, Mechanized Devices, or Equipment",Work Activities.txt
+4.A.3.b.1,Interacting With Computers,Work Activities.txt
+4.A.3.b.2,"Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",Work Activities.txt
+4.A.3.b.4,Repairing and Maintaining Mechanical Equipment,Work Activities.txt
+4.A.3.b.5,Repairing and Maintaining Electronic Equipment,Work Activities.txt
+4.A.3.b.6,Documenting/Recording Information,Work Activities.txt
+4.A.4.a.1,Interpreting the Meaning of Information for Others,Work Activities.txt
+4.A.4.a.2,"Communicating with Supervisors, Peers, or Subordinates",Work Activities.txt
+4.A.4.a.3,Communicating with Persons Outside Organization,Work Activities.txt
+4.A.4.a.4,Establishing and Maintaining Interpersonal Relationships,Work Activities.txt
+4.A.4.a.5,Assisting and Caring for Others,Work Activities.txt
+4.A.4.a.6,Selling or Influencing Others,Work Activities.txt
+4.A.4.a.7,Resolving Conflicts and Negotiating with Others,Work Activities.txt
+4.A.4.a.8,Performing for or Working Directly with the Public,Work Activities.txt
+4.A.4.b.1,Coordinating the Work and Activities of Others,Work Activities.txt
+4.A.4.b.2,Developing and Building Teams,Work Activities.txt
+4.A.4.b.3,Training and Teaching Others,Work Activities.txt
+4.A.4.b.4,"Guiding, Directing, and Motivating Subordinates",Work Activities.txt
+4.A.4.b.5,Coaching and Developing Others,Work Activities.txt
+4.A.4.b.6,Provide Consultation and Advice to Others,Work Activities.txt
+4.A.4.c.1,Performing Administrative Activities,Work Activities.txt
+4.A.4.c.2,Staffing Organizational Units,Work Activities.txt
+4.A.4.c.3,Monitoring and Controlling Resources,Work Activities.txt

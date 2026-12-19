@@ -1,13 +1,11 @@
 """Read frozen source lists and verify downloads for the acquisition scripts."""
 import csv
 import hashlib
-from io import StringIO
 import json
 from pathlib import Path
 import shutil
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
-from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,14 +15,13 @@ def checksum(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def source_list(name, bundle):
+def source_list(name):
     member = f"data/reference/{name}"
-    with ZipFile(bundle) as archive:
-        content = archive.read(member)
+    content = (ROOT / member).read_bytes()
     expected = json.loads((ROOT / "input_manifest.json").read_text())[member]
     if hashlib.sha256(content).hexdigest() != expected:
         raise ValueError(f"Source list has a different checksum: {member}")
-    return list(csv.DictReader(StringIO(content.decode("utf-8-sig"), newline="")))
+    return list(csv.DictReader(content.decode("utf-8-sig").splitlines()))
 
 
 def acquire(url, destination, expected, *, allow_download=True, try_trailing_newline=False):

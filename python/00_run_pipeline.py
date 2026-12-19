@@ -14,7 +14,6 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "output/.replication"
-ARCHIVE = "replication-data-v28.zip"
 RISK_SET_DIRS = {3: "ooh", 4: "ooh", 14: "ooh", 19: "ooh",
                  **dict.fromkeys(range(5, 12), "onet"), 18: "onet"}
 
@@ -50,13 +49,11 @@ def check_software(env, parse_sources=False):
     subprocess.run(r_preflight, cwd=ROOT, env=env, check=True)
 
 
-def stage_spec(path, bundle, env):
+def stage_spec(path, env):
     number = int(path.name[:2])
     cmd = (["Rscript", "--vanilla"] if path.suffix == ".R" else [sys.executable]) + [str(path)]
     cwd = ROOT / "analysis" / RISK_SET_DIRS[number] if number in RISK_SET_DIRS else ROOT
     retry = None
-    if number == 1:
-        cmd.append(str(bundle))
     if number in (15, 17):
         env = dict(env, SI_FIT_THREADS="2")
     if number == 26:
@@ -71,11 +68,11 @@ def stage_spec(path, bundle, env):
     return cmd, cwd, env, retry
 
 
-def execute(path, bundle, env):
+def execute(path, env):
     done = STATE / f"{path.stem}.done"
     if done.is_file():
         return
-    cmd, cwd, run_env, retry = stage_spec(path, bundle, env)
+    cmd, cwd, run_env, retry = stage_spec(path, env)
     if retry and retry.is_dir():
         counter = 1
         while retry.with_name(f"{retry.name}.interrupted.{counter}").exists():
@@ -91,27 +88,16 @@ def execute(path, bundle, env):
     done.touch()
 
 
-def find_input(explicit):
-    if explicit is not None:
-        choices = [explicit.resolve()]
-    else:
-        choices = [ROOT / ARCHIVE, ROOT.parent / ARCHIVE]
-    for path in choices:
-        if path.is_file():
-            return path
-    raise SystemExit(f"Place {ARCHIVE} beside this repository or give its path with --input-bundle.")
-
-
 def run_signature(paths):
     tracking = [*paths, Path(__file__), ROOT / "input_manifest.json", ROOT / "environment.yml",
-                *(ROOT / "R/lib").rglob("*.R"), *(ROOT / "python/lib").rglob("*.py")]
+                *(ROOT / "R/lib").rglob("*.R"), *(ROOT / "python/lib").rglob("*.py"),
+                *(ROOT / name for name in json.loads((ROOT / "input_manifest.json").read_text()))]
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(tracking)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input-bundle", type=Path)
     parser.add_argument("--check", action="store_true", help="Check software and numbered script discovery")
     parser.add_argument("--through", choices=("data", "main", "all"), default="all")
     args = parser.parse_args()
@@ -123,7 +109,6 @@ def main():
         print(f"Software available and all {len(paths)} numbered stages parsed.")
         return
     check_software(env)
-    bundle = find_input(args.input_bundle)
     STATE.mkdir(parents=True, exist_ok=True)
     limit = {"data": 13, "main": 31, "all": 48}[args.through]
     with (STATE / "lock").open("w") as lock:
@@ -133,13 +118,11 @@ def main():
             raise SystemExit("An analysis is already running in this folder.")
         receipt = STATE / "source.json"
         current = run_signature(paths)
-        with bundle.open("rb") as stream:
-            current["input ZIP"] = hashlib.file_digest(stream, "sha256").hexdigest()
         if receipt.exists() and json.loads(receipt.read_text()) != current:
-            raise SystemExit("Code or input manifest changed. Run from a fresh copy of the repository.")
+            raise SystemExit("Code or input data changed since the last run. Delete output/ to start again.")
         receipt.write_text(json.dumps(current, indent=2) + "\n")
         for path in paths[:limit]:
-            execute(path, bundle, env)
+            execute(path, env)
     print(f"Completed stages 01–{limit}. See output/.")
 
 
