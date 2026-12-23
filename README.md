@@ -95,6 +95,8 @@ Two inputs are study decisions, so the data include them as fixed files. The pip
 - **O\*NET skill domains.** The 100 socio-cognitive and 60 sensory-physical skills come from a Louvain partition of the initial specialization network. The original partition did not set a seed, so a fresh run need not reproduce the same community numbering. The fixed domain map is in `data/reference/onet_domain_labels_frozen.csv` (SI Appendix, Section A.2.2).
 - **OOH skill domains.** The 117 canonical OOH skills were classified by an ensemble of three locally run LLMs, plus two documented manual decisions. The coding worksheet, raw responses and model votes are in `data/reference/` (files `15_`, `31c_` and `31d_`). `32c_llm_ensemble_consensus.csv.gz` holds the ensemble majority before manual review, and `32_domain_consensus.csv.gz` holds the final labels: 86 socio-cognitive and 31 sensory-physical. The pipeline does not call any language model (SI Appendix, Section D.2).
 
+The [OOH domain classification code](analysis/ooh/editorial_skills/README.md) includes the prompt, the ensemble runner, and the two author overrides. The audit can regenerate the labels from the deposited votes.
+
 The [data guide](docs/DATA_SOURCES.md) describes each file, its original public source, and how to rebuild the O\*NET and wage inputs from those sources.
 
 ### Source acquisition (optional)
